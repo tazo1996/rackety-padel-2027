@@ -765,6 +765,7 @@
       'GENA', 'MUÑECA', 'GUILLOTE', 'LUCA'
     ];
     const ADMIN_PIN = '2027'; // Cambia este número por tu PIN secreto
+    const PUBLIC_APP_URL = 'https://tazo1996.github.io/rackety-padel-2027/';
 
     // Pega aquí las credenciales de tu proyecto Firebase v11 para activar sincronización en la nube.
     // Mientras `apiKey` y `projectId` estén vacíos, la app usa localStorage automáticamente.
@@ -1867,7 +1868,7 @@
 
     // Copy Link Button
     $('copy-link-btn').addEventListener('click', async () => {
-      const url = window.location.href;
+      const url = PUBLIC_APP_URL;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(url);
