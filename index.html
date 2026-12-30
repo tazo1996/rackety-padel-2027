@@ -7,6 +7,7 @@
   <!-- PWA & Mobile Meta -->
   <meta name="theme-color" content="#060b14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Rackety 2027" />
   <link rel="manifest" href="manifest.json" />
@@ -86,7 +87,7 @@
 <body class="text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Confirmation Modal (Replaces alert/confirm) -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
@@ -346,7 +347,7 @@
       <!-- Actions -->
       <div class="flex items-center gap-2">
         <button id="admin-lock-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-xs sm:text-sm font-semibold text-amber-300 transition active:scale-95" title="Modo Administrador">
-          <i id="admin-lock-icon" data-lucide="lock" class="w-4 h-4"></i>
+          <span id="admin-lock-icon-wrap" class="inline-flex items-center"><i data-lucide="lock" class="w-4 h-4"></i></span>
           <span id="admin-lock-text" class="hidden sm:inline">Admin</span>
         </button>
         <button id="copy-link-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-xs sm:text-sm font-semibold text-cyan-300 transition active:scale-95">
@@ -396,11 +397,11 @@
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 flex items-center justify-between">
-          <div class="min-w-0">
+        <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+          <div class="flex-1 min-w-0">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Líder Actual</p>
-            <p id="stat-leader-name" class="text-2xl font-black text-lime-400 mt-1 truncate">-</p>
-            <p id="stat-leader-sub" class="text-xs text-slate-400 mt-0.5">AVG 0.00 • 0 PTS</p>
+            <p id="stat-leader-name" class="text-xl lg:text-2xl font-black text-lime-400 mt-1 truncate">-</p>
+            <p id="stat-leader-sub" class="text-xs text-slate-400 mt-0.5 truncate">AVG 0.00 • 0 PTS</p>
           </div>
           <div class="w-12 h-12 rounded-2xl bg-lime-500/15 border border-lime-500/25 flex items-center justify-center text-lime-400 shrink-0">
             <i data-lucide="crown" class="w-6 h-6"></i>
@@ -655,7 +656,7 @@
             <i data-lucide="history" class="w-5 h-5 text-cyan-400"></i>
             Historial de Partidos
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Si eliminas un partido, todo el ranking se recalcula automáticamente desde cero.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Si editas o eliminas un partido, todo el ranking se recalcula automáticamente desde cero.</p>
         </div>
         <span id="history-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-navy-800 text-slate-300 border border-slate-700">
           0 partidos
@@ -683,7 +684,7 @@
             </div>
             <h3 class="text-base font-bold text-white">1. Primer Partido del Torneo</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
-              En el debut (Partido #1), cada jugador de la pareja ganadora recibe <strong class="text-amber-300">5 puntos base</strong>. Los perdedores suman 0 puntos.
+              En el debut (Partido #1), las parejas se arman manualmente intercambiando jugadores con las flechas. Cada jugador de la pareja ganadora recibe <strong class="text-amber-300">5 puntos base</strong> y los perdedores suman 0 puntos.
             </p>
           </div>
 
@@ -693,7 +694,7 @@
             </div>
             <h3 class="text-base font-bold text-white">2. Puntuación por Posición Q</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
-              A partir del 2.º partido, los ganadores reciben puntos según su ranking dentro del cuarteto:
+              A partir del 2.º partido, los ganadores reciben puntos según su ranking dentro del cuarteto (perdedores suman 0):
             </p>
             <div class="grid grid-cols-4 gap-2 pt-1 text-center">
               <div class="rounded-lg bg-navy-800 py-1.5 border border-slate-700"><div class="text-[11px] text-slate-400 font-bold">Q1</div><div class="text-sm font-black text-lime-400">8 pts</div></div>
@@ -712,6 +713,18 @@
               No hay sorteos aleatorios. Al elegir 4 jugadores, el sistema ordena del mejor al menor (Q1 a Q4) y arma automáticamente:
               <strong class="text-cyan-300">Q1 + Q4</strong> vs <strong class="text-lime-300">Q2 + Q3</strong>.
             </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-navy-900/90 border border-indigo-500/30 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">4. Set 3 (Super Tiebreak a 11)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Si el partido llega igualado a un 3.er set, se define mediante un <strong class="text-indigo-300">Super Tiebreak a 11 puntos</strong> (con diferencia de 2 puntos si empatan).
+            </p>
+          </div>
+
           <div class="md:col-span-2 p-5 rounded-2xl bg-navy-900/90 border border-amber-500/30 space-y-2">
             <div class="flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
@@ -746,43 +759,228 @@
 
   <!-- Firebase + App Logic -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      addDoc,
-      deleteDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    // --- CONSTANTS & INITIAL STATE ---
+    // --- CONSTANTS & CONFIGURATION ---
     const DEFAULT_PLAYERS = [
       'CHARLY', 'TAZINHO', 'DISCOTECA', 'TIENSO',
       'GENA', 'MUÑECA', 'GUILLOTE', 'LUCA'
     ];
     const ADMIN_PIN = '2027'; // Cambia este número por tu PIN secreto
 
+    // Pega aquí las credenciales de tu proyecto Firebase v11 para activar sincronización en la nube.
+    // Mientras `apiKey` y `projectId` estén vacíos, la app usa localStorage automáticamente.
+    const FIREBASE_CONFIG = {
+      apiKey: '',
+      authDomain: '',
+      projectId: '',
+      storageBucket: '',
+      messagingSenderId: '',
+      appId: ''
+    };
+
+    const STORAGE_KEYS = {
+      players: 'rackety_padel_2027_players',
+      matches: 'rackety_padel_2027_matches'
+    };
+
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'rackety-padel-2027';
+
+    // --- RUNTIME STATE ---
+    let fb = null; // Holds dynamically imported Firebase v11 modules when configured
     let db = null;
     let auth = null;
     let currentUser = null;
-    let usingLocalFallback = false;
+    let usingLocalFallback = true;
     let isAdmin = false;
     let pendingAdminAction = null;
-    let matches = [];    // Array of match objects sorted by createdAt / matchNumber
+
+    let players = [...DEFAULT_PLAYERS];
+    let matches = [];       // Array of match objects
     let computedStats = []; // Array of ranked player stats
     let selectedPlayerNames = [];
     let selectedWinner = null; // 'Pareja 1' | 'Pareja 2' | null
-    let manualPair1 = []; // Used when first-match-toggle is ON
-    let manualPair2 = []; // Used when first-match-toggle is ON
+    let manualPair1 = [];      // Used when first-match-toggle is ON
+    let manualPair2 = [];      // Used when first-match-toggle is ON
     let playerToRename = null;
     let matchToEdit = null;
 
-    // --- DOM HELPER ---
+    // --- DOM & UTILITY HELPERS ---
     const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeCreateIcons(opts) {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons(opts);
+      }
+    }
+
+    function setSyncStatus(mode, text) {
+      const el = $('sync-status');
+      if (!el) return;
+      const dotColor = mode === 'cloud'
+        ? 'bg-lime-400'
+        : mode === 'error'
+          ? 'bg-amber-400'
+          : 'bg-cyan-400';
+      const textColor = mode === 'cloud'
+        ? 'text-lime-300/90'
+        : mode === 'error'
+          ? 'text-amber-300/90'
+          : 'text-cyan-300/90';
+      el.className = `text-[11px] font-medium ${textColor} flex items-center gap-1.5 truncate`;
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotColor} animate-pulse"></span>${escapeHtml(text)}`;
+    }
+
+    // --- LOCAL STORAGE PERSISTENCE ---
+    function loadLocalData() {
+      try {
+        const storedPlayers = localStorage.getItem(STORAGE_KEYS.players);
+        if (storedPlayers) {
+          const parsed = JSON.parse(storedPlayers);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            players = parsed.map((p) => String(p).trim().toUpperCase()).filter(Boolean);
+          } else {
+            players = [...DEFAULT_PLAYERS];
+          }
+        } else {
+          players = [...DEFAULT_PLAYERS];
+        }
+      } catch {
+        players = [...DEFAULT_PLAYERS];
+      }
+
+      try {
+        const storedMatches = localStorage.getItem(STORAGE_KEYS.matches);
+        if (storedMatches) {
+          const parsed = JSON.parse(storedMatches);
+          matches = Array.isArray(parsed) ? parsed : [];
+        } else {
+          matches = [];
+        }
+      } catch {
+        matches = [];
+      }
+    }
+
+    function persistLocalData() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.players, JSON.stringify(players));
+        localStorage.setItem(STORAGE_KEYS.matches, JSON.stringify(matches));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+    }
+
+    // --- DATA LAYER INITIALIZATION (FIREBASE v11 + LOCALSTORAGE FALLBACK) ---
+    function resolveFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const cfg = typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+          if (cfg && cfg.apiKey && cfg.projectId) return cfg;
+        } catch (e) {
+          console.warn('Configuración __firebase_config inválida:', e);
+        }
+      }
+      if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+        return FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    function activateLocalFallback(statusText = 'Modo local activo (guardado en navegador)') {
+      usingLocalFallback = true;
+      loadLocalData();
+      persistLocalData();
+      setSyncStatus('local', statusText);
+      if (matches.length === 0) {
+        $('first-match-toggle').checked = true;
+      }
+      renderAll();
+    }
+
+    async function initDataLayer() {
+      const cfg = resolveFirebaseConfig();
+      if (!cfg) {
+        activateLocalFallback();
+        return;
+      }
+
+      setSyncStatus('local', 'Conectando con Firebase...');
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+        ]);
+
+        fb = { ...appMod, ...authMod, ...fsMod };
+        const app = fb.initializeApp(cfg);
+        auth = fb.getAuth(app);
+        db = fb.getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await fb.signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await fb.signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        usingLocalFallback = false;
+        setSyncStatus('cloud', 'Sincronizado en la nube (Firebase)');
+
+        const playersDocRef = fb.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'players');
+        fb.onSnapshot(
+          playersDocRef,
+          (snap) => {
+            if (snap.exists() && Array.isArray(snap.data().list)) {
+              players = snap.data().list.map((p) => String(p).trim().toUpperCase()).filter(Boolean);
+            } else {
+              players = [...DEFAULT_PLAYERS];
+              fb.setDoc(playersDocRef, { list: players }).catch(() => {});
+            }
+            persistLocalData();
+            renderAll();
+          },
+          (err) => {
+            console.error('Error escuchando jugadores:', err);
+            activateLocalFallback('Sin conexión • Modo local activo');
+          }
+        );
+
+        const matchesColRef = fb.collection(db, 'artifacts', appId, 'public', 'data', 'matches');
+        let initialMatchesLoaded = false;
+        fb.onSnapshot(
+          matchesColRef,
+          (snapshot) => {
+            matches = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            matches.sort((a, b) => (a.matchNumber || 0) - (b.matchNumber || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+            if (!initialMatchesLoaded) {
+              initialMatchesLoaded = true;
+              if (matches.length === 0) $('first-match-toggle').checked = true;
+            }
+            persistLocalData();
+            renderAll();
+          },
+          (err) => {
+            console.error('Error escuchando partidos:', err);
+            activateLocalFallback('Sin conexión • Modo local activo');
+          }
+        );
+      } catch (e) {
+        console.error('Firebase no disponible, usando localStorage:', e);
+        activateLocalFallback('Modo local activo (guardado en navegador)');
+      }
+    }
 
     // --- TOAST NOTIFICATIONS ---
     function showToast(message, type = 'success') {
@@ -795,9 +993,9 @@
       const iconName = type === 'success' ? 'check-circle' : type === 'error' ? 'alert-circle' : 'info';
       const el = document.createElement('div');
       el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-sm font-medium transition-all duration-300 translate-x-0 ${colors[type] || colors.info}`;
-      el.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      el.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
       container.appendChild(el);
-      lucide.createIcons({ nodes: [el] });
+      safeCreateIcons({ nodes: [el] });
       setTimeout(() => {
         el.style.opacity = '0';
         el.style.transform = 'translateX(20px)';
@@ -830,18 +1028,18 @@
     // --- ADMIN PIN PROTECTION ---
     function updateAdminUI() {
       const btn = $('admin-lock-btn');
-      const icon = $('admin-lock-icon');
+      const iconWrap = $('admin-lock-icon-wrap');
       const text = $('admin-lock-text');
       if (isAdmin) {
         btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl bg-lime-500/15 hover:bg-lime-500/25 border border-lime-500/50 text-xs sm:text-sm font-semibold text-lime-300 transition active:scale-95';
-        icon.setAttribute('data-lucide', 'unlock');
+        iconWrap.innerHTML = '<i data-lucide="unlock" class="w-4 h-4"></i>';
         text.textContent = 'Bloq.';
       } else {
         btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-xs sm:text-sm font-semibold text-amber-300 transition active:scale-95';
-        icon.setAttribute('data-lucide', 'lock');
+        iconWrap.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i>';
         text.textContent = 'Admin';
       }
-      lucide.createIcons();
+      safeCreateIcons({ nodes: [btn] });
     }
 
     function requireAdmin(action) {
@@ -854,7 +1052,7 @@
       $('pin-modal').classList.remove('hidden');
       $('pin-modal').classList.add('flex');
       setTimeout(() => $('pin-input').focus(), 50);
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     const closePinModal = () => {
@@ -864,15 +1062,260 @@
       $('pin-input').value = '';
     };
 
+    // --- RANKING & SCORING LOGIC ---
+    function getPointsForQ(qIndex, isFirstMatch = false) {
+      if (isFirstMatch) return 5;
+      const pointsByQ = [8, 7, 6, 5]; // Q1=8, Q2=7, Q3=6, Q4=5
+      return pointsByQ[qIndex] ?? 5;
+    }
+
+    function getMatchPairs(m) {
+      const p1Players = Array.isArray(m.pair1Players) && m.pair1Players.length === 2
+        ? m.pair1Players
+        : [m.q1, m.q4];
+      const p2Players = Array.isArray(m.pair2Players) && m.pair2Players.length === 2
+        ? m.pair2Players
+        : [m.q2, m.q3];
+      return { p1Players, p2Players };
+    }
+
+    function computeStats() {
+      const statsMap = new Map();
+      players.forEach((name) => {
+        statsMap.set(name, {
+          name,
+          pj: 0,
+          v: 0,
+          d: 0,
+          pts: 0,
+          avg: 0,
+          winRate: 0
+        });
+      });
+
+      const orderedMatches = [...matches].sort(
+        (a, b) => (a.matchNumber || 0) - (b.matchNumber || 0) || (a.createdAt || 0) - (b.createdAt || 0)
+      );
+
+      orderedMatches.forEach((m) => {
+        const { p1Players, p2Players } = getMatchPairs(m);
+        const p1Won = m.winner === 'Pareja 1';
+        const p2Won = m.winner === 'Pareja 2';
+
+        const applyPlayer = (playerName, isWinner, fallbackBasePts, gotGolden) => {
+          const entry = statsMap.get(playerName);
+          if (!entry) return;
+          entry.pj += 1;
+          if (isWinner) entry.v += 1;
+          else entry.d += 1;
+
+          const ptsFromMatch = m.points && typeof m.points[playerName] === 'number'
+            ? m.points[playerName]
+            : (isWinner ? fallbackBasePts : 0) + (gotGolden ? 1 : 0);
+          entry.pts += ptsFromMatch;
+        };
+
+        const goldenP1 = m.goldenSetWinner === 'Pareja 1';
+        const goldenP2 = m.goldenSetWinner === 'Pareja 2';
+
+        p1Players.forEach((pName, idx) => {
+          const fallbackPts = m.isFirstMatch ? 5 : (idx === 0 ? 8 : 5);
+          applyPlayer(pName, p1Won, fallbackPts, goldenP1);
+        });
+        p2Players.forEach((pName, idx) => {
+          const fallbackPts = m.isFirstMatch ? 5 : (idx === 0 ? 7 : 6);
+          applyPlayer(pName, p2Won, fallbackPts, goldenP2);
+        });
+      });
+
+      const list = Array.from(statsMap.values()).map((entry) => ({
+        ...entry,
+        avg: entry.pj > 0 ? entry.pts / entry.pj : 0,
+        winRate: entry.pj > 0 ? (entry.v / entry.pj) * 100 : 0
+      }));
+
+      // Strict unique ranking: 1.º AVG -> 2.º PTS -> 3.º Victorias (V) -> deterministic name order
+      list.sort((a, b) => {
+        if (Math.abs(b.avg - a.avg) > 1e-9) return b.avg - a.avg;
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        if (b.v !== a.v) return b.v - a.v;
+        return a.name.localeCompare(b.name, 'es');
+      });
+
+      computedStats = list.map((entry, idx) => ({
+        ...entry,
+        rank: idx + 1
+      }));
+      return computedStats;
+    }
+
+    function getSortedSelectedQs() {
+      const rankLookup = new Map(computedStats.map((p, idx) => [p.name, { ...p, orderIndex: idx }]));
+      return selectedPlayerNames
+        .map((name) => rankLookup.get(name) || { name, rank: 999, pj: 0, v: 0, d: 0, pts: 0, avg: 0, winRate: 0, orderIndex: 999 })
+        .sort((a, b) => a.orderIndex - b.orderIndex);
+    }
+
+    // --- PLAYER CRUD OPERATIONS ---
+    async function saveNewPlayer(rawName) {
+      const name = String(rawName || '').trim().toUpperCase();
+      if (!name) {
+        showToast('Ingresa un nombre válido.', 'error');
+        return;
+      }
+      if (players.includes(name)) {
+        showToast(`El jugador "${name}" ya existe.`, 'error');
+        return;
+      }
+
+      const updatedPlayers = [...players, name];
+      if (usingLocalFallback || !db || !currentUser) {
+        players = updatedPlayers;
+        persistLocalData();
+        renderAll();
+        showToast(`Jugador "${name}" agregado.`);
+        return;
+      }
+
+      try {
+        const playersDocRef = fb.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'players');
+        await fb.setDoc(playersDocRef, { list: updatedPlayers });
+        showToast(`Jugador "${name}" agregado.`);
+      } catch (e) {
+        console.error(e);
+        showToast('No se pudo agregar el jugador.', 'error');
+      }
+    }
+
+    function replacePlayerInMatch(m, oldName, newName) {
+      const replaceName = (n) => (n === oldName ? newName : n);
+      const { p1Players, p2Players } = getMatchPairs(m);
+      const touches =
+        m.q1 === oldName ||
+        m.q2 === oldName ||
+        m.q3 === oldName ||
+        m.q4 === oldName ||
+        p1Players.includes(oldName) ||
+        p2Players.includes(oldName) ||
+        (m.points && Object.prototype.hasOwnProperty.call(m.points, oldName));
+
+      if (!touches) return null;
+
+      const nextP1 = p1Players.map(replaceName);
+      const nextP2 = p2Players.map(replaceName);
+      const nextPoints = {};
+      if (m.points && typeof m.points === 'object') {
+        Object.entries(m.points).forEach(([k, val]) => {
+          nextPoints[replaceName(k)] = val;
+        });
+      }
+
+      return {
+        ...m,
+        q1: replaceName(m.q1),
+        q2: replaceName(m.q2),
+        q3: replaceName(m.q3),
+        q4: replaceName(m.q4),
+        pair1Players: nextP1,
+        pair2Players: nextP2,
+        pair1: `${nextP1[0]} + ${nextP1[1]}`,
+        pair2: `${nextP2[0]} + ${nextP2[1]}`,
+        points: nextPoints
+      };
+    }
+
+    async function renamePlayer(oldName, rawNewName) {
+      const newName = String(rawNewName || '').trim().toUpperCase();
+      if (!newName) {
+        showToast('Ingresa un nombre válido.', 'error');
+        return;
+      }
+      if (newName === oldName) {
+        showToast('El nombre es igual al actual.', 'info');
+        return;
+      }
+      if (players.includes(newName)) {
+        showToast(`Ya existe un jugador llamado "${newName}".`, 'error');
+        return;
+      }
+
+      const updatedPlayers = players.map((p) => (p === oldName ? newName : p));
+      selectedPlayerNames = selectedPlayerNames.map((p) => (p === oldName ? newName : p));
+      manualPair1 = manualPair1.map((p) => (p === oldName ? newName : p));
+      manualPair2 = manualPair2.map((p) => (p === oldName ? newName : p));
+
+      const updatedMatchesList = [];
+      const nextMatches = matches.map((m) => {
+        const changed = replacePlayerInMatch(m, oldName, newName);
+        if (changed) {
+          updatedMatchesList.push(changed);
+          return changed;
+        }
+        return m;
+      });
+
+      if (usingLocalFallback || !db || !currentUser) {
+        players = updatedPlayers;
+        matches = nextMatches;
+        persistLocalData();
+        renderAll();
+        showToast(`"${oldName}" ahora se llama "${newName}".`);
+        return;
+      }
+
+      try {
+        const playersDocRef = fb.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'players');
+        await fb.setDoc(playersDocRef, { list: updatedPlayers });
+        await Promise.all(
+          updatedMatchesList.map(({ id, ...rest }) =>
+            fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'matches', id), rest)
+          )
+        );
+        showToast(`"${oldName}" ahora se llama "${newName}".`);
+      } catch (e) {
+        console.error(e);
+        showToast('No se pudo renombrar el jugador.', 'error');
+      }
+    }
+
+    async function removePlayer(name) {
+      const updatedPlayers = players.filter((p) => p !== name);
+      if (selectedPlayerNames.includes(name)) {
+        selectedPlayerNames = selectedPlayerNames.filter((p) => p !== name);
+        manualPair1 = [];
+        manualPair2 = [];
+        selectedWinner = null;
+      }
+
+      if (usingLocalFallback || !db || !currentUser) {
+        players = updatedPlayers;
+        persistLocalData();
+        renderAll();
+        showToast(`Jugador "${name}" eliminado.`, 'info');
+        return;
+      }
+
+      try {
+        const playersDocRef = fb.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'players');
+        await fb.setDoc(playersDocRef, { list: updatedPlayers });
+        showToast(`Jugador "${name}" eliminado.`, 'info');
+      } catch (e) {
+        console.error(e);
+        showToast('No se pudo eliminar el jugador.', 'error');
+      }
+    }
+
+    // --- MATCH CRUD OPERATIONS ---
     async function removeMatch(id) {
       if (usingLocalFallback || !db || !currentUser) {
         matches = matches.filter((m) => m.id !== id);
+        persistLocalData();
         renderAll();
         showToast('Partido eliminado. Ranking recalculado.', 'info');
         return;
       }
       try {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'matches', id));
+        await fb.deleteDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'matches', id));
         showToast('Partido eliminado. Ranking recalculado.', 'info');
       } catch (e) {
         console.error(e);
@@ -883,13 +1326,14 @@
     async function saveMatch(matchData) {
       if (usingLocalFallback || !db || !currentUser) {
         matches.push({ id: `m-${Date.now()}`, ...matchData });
+        persistLocalData();
         renderAll();
         showToast(`Partido #${matchData.matchNumber} registrado.`);
         return;
       }
       try {
-        const matchesCol = collection(db, 'artifacts', appId, 'public', 'data', 'matches');
-        await addDoc(matchesCol, matchData);
+        const matchesCol = fb.collection(db, 'artifacts', appId, 'public', 'data', 'matches');
+        await fb.addDoc(matchesCol, matchData);
         showToast(`Partido #${matchData.matchNumber} registrado.`);
       } catch (e) {
         console.error(e);
@@ -900,17 +1344,512 @@
     async function updateMatch(id, updatedData) {
       if (usingLocalFallback || !db || !currentUser) {
         matches = matches.map((m) => (m.id === id ? { ...m, ...updatedData } : m));
+        persistLocalData();
         renderAll();
         showToast('Partido actualizado. Ranking recalculado.');
         return;
       }
       try {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'matches', id), updatedData);
+        await fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'matches', id), updatedData);
         showToast('Partido actualizado. Ranking recalculado.');
       } catch (e) {
         console.error(e);
         showToast('No se pudo actualizar el partido.', 'error');
       }
+    }
+
+    // --- RENDERING FUNCTIONS ---
+    function renderSummaryCards() {
+      $('stat-total-matches').textContent = String(matches.length);
+
+      const leader = computedStats[0];
+      if (leader && leader.pj > 0) {
+        $('stat-leader-name').textContent = leader.name;
+        $('stat-leader-sub').textContent = `AVG ${leader.avg.toFixed(2)} • ${leader.pts} PTS`;
+      } else if (leader) {
+        $('stat-leader-name').textContent = '-';
+        $('stat-leader-sub').textContent = 'Sin partidos jugados aún';
+      } else {
+        $('stat-leader-name').textContent = '-';
+        $('stat-leader-sub').textContent = 'AVG 0.00 • 0 PTS';
+      }
+
+      const nextNum = matches.length > 0
+        ? Math.max(...matches.map((m) => m.matchNumber || 0)) + 1
+        : 1;
+      $('stat-next-match').textContent = `#${nextNum}`;
+      $('stat-next-rule').textContent = matches.length === 0
+        ? 'Base: 5 pts c/u al ganador'
+        : 'Q1=8 • Q2=7 • Q3=6 • Q4=5';
+    }
+
+    function renderRanking() {
+      const tbody = $('ranking-tbody');
+      if (!tbody) return;
+
+      if (computedStats.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-10 px-4 text-center text-slate-400">
+              No hay jugadores cargados. Agrega el primero con el botón superior.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = computedStats.map((p) => {
+        let rankBadge;
+        if (p.rank === 1) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-lime-400/20 border border-lime-400/50 text-lime-300 font-black text-xs shadow">1</span>`;
+        } else if (p.rank === 2) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 font-black text-xs">2</span>`;
+        } else if (p.rank === 3) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-300 font-black text-xs">3</span>`;
+        } else {
+          rankBadge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-navy-800 border border-slate-700/80 text-slate-400 font-bold text-xs">${p.rank}</span>`;
+        }
+
+        const safeName = escapeHtml(p.name);
+        return `
+          <tr class="hover:bg-navy-800/50 transition">
+            <td class="py-3.5 px-4 text-center">${rankBadge}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-white tracking-wide">${safeName}</span>
+                ${p.rank === 1 && p.pj > 0 ? '<i data-lucide="crown" class="w-4 h-4 text-lime-400 shrink-0"></i>' : ''}
+              </div>
+            </td>
+            <td class="py-3.5 px-3 text-center text-slate-300 font-semibold">${p.pj}</td>
+            <td class="py-3.5 px-3 text-center text-lime-400 font-bold">${p.v}</td>
+            <td class="py-3.5 px-3 text-center text-rose-400 font-semibold">${p.d}</td>
+            <td class="py-3.5 px-3 text-center text-cyan-300 font-extrabold">${p.pts}</td>
+            <td class="py-3.5 px-4 text-right font-black text-white">${p.avg.toFixed(2)}</td>
+            <td class="py-3.5 px-4 text-right text-slate-400 font-semibold hidden sm:table-cell">${Math.round(p.winRate)}%</td>
+            <td class="py-3.5 px-3 text-right">
+              <div class="inline-flex items-center justify-end gap-1">
+                <button
+                  type="button"
+                  data-rename-player="${safeName}"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-navy-700/80 transition"
+                  title="Cambiar nombre"
+                >
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button
+                  type="button"
+                  data-delete-player="${safeName}"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                  title="Eliminar jugador"
+                >
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-rename-player]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const playerName = btn.getAttribute('data-rename-player');
+          requireAdmin(() => openRenameModal(playerName));
+        });
+      });
+
+      tbody.querySelectorAll('[data-delete-player]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const playerName = btn.getAttribute('data-delete-player');
+          requireAdmin(async () => {
+            const ok = await showConfirm(
+              'Eliminar Jugador',
+              `¿Seguro que deseas eliminar a ${playerName} del ranking? Los partidos ya registrados se mantendrán en el historial.`
+            );
+            if (ok) await removePlayer(playerName);
+          });
+        });
+      });
+    }
+
+    function renderPlayerSelector() {
+      const grid = $('player-selector-grid');
+      const badge = $('selected-count-badge');
+      if (!grid || !badge) return;
+
+      // Drop any selected player that no longer exists
+      selectedPlayerNames = selectedPlayerNames.filter((n) => players.includes(n));
+
+      const count = selectedPlayerNames.length;
+      badge.textContent = `${count} / 4 seleccionados`;
+      badge.className = count === 4
+        ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-lime-500/20 text-lime-300 border border-lime-500/40'
+        : 'px-2.5 py-1 rounded-full text-xs font-bold bg-navy-800 text-cyan-300 border border-cyan-500/30';
+
+      if (computedStats.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-sm text-slate-400">Agrega al menos 4 jugadores en la pestaña Ranking.</p>`;
+        return;
+      }
+
+      grid.innerHTML = computedStats.map((p) => {
+        const isSelected = selectedPlayerNames.includes(p.name);
+        const safeName = escapeHtml(p.name);
+        return `
+          <button
+            type="button"
+            data-select-player="${safeName}"
+            class="p-3 rounded-xl border text-left transition active:scale-[0.98] ${
+              isSelected
+                ? 'bg-gradient-to-br from-cyan-500/20 to-lime-500/20 border-cyan-400 shadow-lg shadow-cyan-500/10'
+                : 'bg-navy-900/90 border-slate-700/80 hover:border-slate-500'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold ${isSelected ? 'text-lime-300' : 'text-slate-400'}">#${p.rank}</span>
+              ${
+                isSelected
+                  ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400 shrink-0"></i>'
+                  : '<span class="w-4 h-4 rounded-full border border-slate-600 shrink-0"></span>'
+              }
+            </div>
+            <p class="font-extrabold text-sm text-white truncate mt-1">${safeName}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">AVG ${p.avg.toFixed(2)} • ${p.pts} pts</p>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-select-player]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-select-player');
+          if (selectedPlayerNames.includes(name)) {
+            selectedPlayerNames = selectedPlayerNames.filter((n) => n !== name);
+            manualPair1 = [];
+            manualPair2 = [];
+            selectedWinner = null;
+          } else {
+            if (selectedPlayerNames.length >= 4) {
+              showToast('Ya seleccionaste 4 jugadores. Quita uno para cambiar.', 'info');
+              return;
+            }
+            selectedPlayerNames.push(name);
+            if (selectedPlayerNames.length === 4 && $('first-match-toggle').checked) {
+              manualPair1 = [selectedPlayerNames[0], selectedPlayerNames[1]];
+              manualPair2 = [selectedPlayerNames[2], selectedPlayerNames[3]];
+            }
+          }
+          renderPlayerSelector();
+          renderMatchupPreview();
+          safeCreateIcons();
+        });
+      });
+    }
+
+    function swapManualPlayers(pairNum, slotIdx) {
+      if (manualPair1.length !== 2 || manualPair2.length !== 2) return;
+      if (pairNum === 1 && slotIdx === 0) {
+        [manualPair1[0], manualPair2[0]] = [manualPair2[0], manualPair1[0]];
+      } else if (pairNum === 1 && slotIdx === 1) {
+        [manualPair1[1], manualPair2[0]] = [manualPair2[0], manualPair1[1]];
+      } else if (pairNum === 2 && slotIdx === 0) {
+        [manualPair2[0], manualPair1[1]] = [manualPair1[1], manualPair2[0]];
+      } else if (pairNum === 2 && slotIdx === 1) {
+        [manualPair2[1], manualPair1[1]] = [manualPair1[1], manualPair2[1]];
+      }
+      renderMatchupPreview();
+      safeCreateIcons();
+    }
+
+    function renderMatchupPreview() {
+      const preview = $('matchup-preview');
+      if (!preview) return;
+
+      if (selectedPlayerNames.length !== 4) {
+        preview.classList.add('hidden');
+        return;
+      }
+
+      preview.classList.remove('hidden');
+      const isFirstMatch = $('first-match-toggle').checked;
+      const sortedQs = getSortedSelectedQs();
+      const [q1, q2, q3, q4] = sortedQs;
+
+      if (isFirstMatch) {
+        const allValid =
+          manualPair1.length === 2 &&
+          manualPair2.length === 2 &&
+          [...manualPair1, ...manualPair2].every((n) => selectedPlayerNames.includes(n));
+        if (!allValid) {
+          manualPair1 = [selectedPlayerNames[0], selectedPlayerNames[1]];
+          manualPair2 = [selectedPlayerNames[2], selectedPlayerNames[3]];
+        }
+      }
+
+      $('matchup-heading').textContent = isFirstMatch
+        ? '2. Parejas Manuales (Primer Partido • 5 pts base)'
+        : '2. Parejas Automáticas (Q1+Q4 vs Q2+Q3)';
+      $('manual-pair-hint').classList.toggle('hidden', !isFirstMatch);
+      $('pair1-subtitle').textContent = isFirstMatch ? 'Manual • +5 pts c/u' : 'Q1 + Q4';
+      $('pair2-subtitle').textContent = isFirstMatch ? 'Manual • +5 pts c/u' : 'Q2 + Q3';
+
+      const statsByName = new Map(sortedQs.map((p, idx) => [p.name, { ...p, qIdx: idx }]));
+
+      const buildPlayerCard = (playerName, pairNum, slotIdx, accentClass) => {
+        const info = statsByName.get(playerName) || { name: playerName, rank: '-', avg: 0, qIdx: 0 };
+        const qLabel = isFirstMatch ? 'BASE' : `Q${info.qIdx + 1}`;
+        const winPts = getPointsForQ(info.qIdx, isFirstMatch);
+        const safeName = escapeHtml(playerName);
+
+        let swapTarget = '';
+        if (isFirstMatch) {
+          if (pairNum === 1 && slotIdx === 0) swapTarget = manualPair2[0];
+          else if (pairNum === 1 && slotIdx === 1) swapTarget = manualPair2[0];
+          else if (pairNum === 2 && slotIdx === 0) swapTarget = manualPair1[1];
+          else if (pairNum === 2 && slotIdx === 1) swapTarget = manualPair1[1];
+        }
+
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-navy-950/70 border border-slate-700/70">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-black ${accentClass}">${qLabel}</span>
+              <div class="min-w-0">
+                <p class="font-extrabold text-sm text-white truncate">${safeName}</p>
+                <p class="text-[11px] text-slate-400">Rank #${info.rank} • AVG ${info.avg.toFixed(2)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-bold text-lime-300">+${winPts} pts</span>
+              ${
+                isFirstMatch
+                  ? `<button type="button" data-swap-pair="${pairNum}" data-swap-slot="${slotIdx}" class="p-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 transition active:scale-95" title="Intercambiar con ${escapeHtml(swapTarget)}"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      };
+
+      const p1Names = isFirstMatch ? manualPair1 : [q1.name, q4.name];
+      const p2Names = isFirstMatch ? manualPair2 : [q2.name, q3.name];
+
+      $('pair1-cards').innerHTML = p1Names
+        .map((n, idx) => buildPlayerCard(n, 1, idx, 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'))
+        .join('');
+      $('pair2-cards').innerHTML = p2Names
+        .map((n, idx) => buildPlayerCard(n, 2, idx, 'bg-lime-500/20 text-lime-300 border border-lime-500/40'))
+        .join('');
+
+      if (isFirstMatch) {
+        preview.querySelectorAll('[data-swap-pair]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            swapManualPlayers(Number(btn.dataset.swapPair), Number(btn.dataset.swapSlot));
+          });
+        });
+      }
+
+      // Winner buttons
+      $('btn-win-p1-names').textContent = `${p1Names[0]} + ${p1Names[1]}`;
+      $('btn-win-p2-names').textContent = `${p2Names[0]} + ${p2Names[1]}`;
+
+      const btnP1 = $('btn-win-p1');
+      const btnP2 = $('btn-win-p2');
+      btnP1.className = selectedWinner === 'Pareja 1'
+        ? 'winner-btn p-4 rounded-2xl border-2 border-cyan-400 bg-cyan-500/15 text-left transition shadow-lg shadow-cyan-500/15'
+        : 'winner-btn p-4 rounded-2xl border-2 border-slate-700 bg-navy-900 text-left transition hover:border-cyan-400/60';
+      btnP2.className = selectedWinner === 'Pareja 2'
+        ? 'winner-btn p-4 rounded-2xl border-2 border-lime-400 bg-lime-500/15 text-left transition shadow-lg shadow-lime-500/15'
+        : 'winner-btn p-4 rounded-2xl border-2 border-slate-700 bg-navy-900 text-left transition hover:border-lime-400/60';
+
+      const iconP1 = btnP1.querySelector('.winner-icon');
+      const iconP2 = btnP2.querySelector('.winner-icon');
+      if (iconP1) {
+        iconP1.setAttribute('class', `w-5 h-5 winner-icon ${selectedWinner === 'Pareja 1' ? 'text-cyan-400' : 'text-slate-600'}`);
+      }
+      if (iconP2) {
+        iconP2.setAttribute('class', `w-5 h-5 winner-icon ${selectedWinner === 'Pareja 2' ? 'text-lime-400' : 'text-slate-600'}`);
+      }
+    }
+
+    function renderHistory() {
+      const listEl = $('history-list');
+      const badge = $('history-count-badge');
+      if (!listEl || !badge) return;
+
+      badge.textContent = `${matches.length} ${matches.length === 1 ? 'partido' : 'partidos'}`;
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `
+          <div class="glass-card rounded-2xl p-10 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-navy-800 border border-slate-700 flex items-center justify-center text-slate-400 mx-auto">
+              <i data-lucide="calendar-x" class="w-6 h-6"></i>
+            </div>
+            <p class="text-white font-bold">Todavía no hay partidos registrados</p>
+            <p class="text-xs text-slate-400">Ve a "Nuevo Partido" para cargar el primer encuentro del torneo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const newestFirst = [...matches].sort(
+        (a, b) => (b.matchNumber || 0) - (a.matchNumber || 0) || (b.createdAt || 0) - (a.createdAt || 0)
+      );
+
+      listEl.innerHTML = newestFirst.map((m) => {
+        const { p1Players, p2Players } = getMatchPairs(m);
+        const p1Won = m.winner === 'Pareja 1';
+        const p2Won = m.winner === 'Pareja 2';
+        const ptsObj = m.points || {};
+
+        const qLabels = m.isFirstMatch
+          ? {}
+          : {
+              [m.q1]: 'Q1',
+              [m.q2]: 'Q2',
+              [m.q3]: 'Q3',
+              [m.q4]: 'Q4'
+            };
+
+        const renderPairPlayer = (name) => {
+          const pts = typeof ptsObj[name] === 'number' ? ptsObj[name] : 0;
+          const qTag = qLabels[name]
+            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-navy-800 text-slate-300 border border-slate-700">${qLabels[name]}</span>`
+            : '';
+          return `
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${qTag}
+                <span class="font-bold text-white truncate">${escapeHtml(name)}</span>
+              </div>
+              <span class="font-extrabold shrink-0 ${pts > 0 ? 'text-lime-400' : 'text-slate-500'}">+${pts} pts</span>
+            </div>
+          `;
+        };
+
+        const setsHtml = Array.isArray(m.sets) && m.sets.length > 0
+          ? `<div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sets:</span>
+              ${m.sets.map((s, idx) => `
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+                  idx === 2
+                    ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40'
+                    : 'bg-navy-900 text-white border border-slate-700'
+                }">
+                  ${idx === 2 ? 'STB ' : ''}${Number(s.p1)}-${Number(s.p2)}
+                </span>
+              `).join('')}
+            </div>`
+          : '';
+
+        return `
+          <article class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-navy-800 border border-slate-700 text-xs font-black text-cyan-300">
+                  Partido #${escapeHtml(m.matchNumber)}
+                </span>
+                <span class="text-xs text-slate-400 font-medium">${escapeHtml(m.dateStr || '')}</span>
+                ${
+                  m.isFirstMatch
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">Primer Partido (5 pts)</span>'
+                    : ''
+                }
+                ${
+                  m.hasSuperTiebreak
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">Super Tiebreak</span>'
+                    : ''
+                }
+                ${
+                  m.goldenSetWinner && m.goldenSetWinner !== 'NINGUNO'
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">Set de Oro: ${escapeHtml(m.goldenSetWinner)} (+1)</span>`
+                    : ''
+                }
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  data-edit-match="${escapeHtml(m.id)}"
+                  class="p-2 rounded-xl text-slate-400 hover:text-cyan-300 hover:bg-navy-800 transition"
+                  title="Editar partido"
+                >
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button
+                  type="button"
+                  data-delete-match="${escapeHtml(m.id)}"
+                  class="p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                  title="Eliminar partido"
+                >
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl border space-y-2 ${
+                p1Won
+                  ? 'bg-cyan-500/10 border-cyan-400/50'
+                  : 'bg-navy-900/70 border-slate-800'
+              }">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-black uppercase tracking-wider ${p1Won ? 'text-cyan-300' : 'text-slate-400'}">Pareja 1</span>
+                  ${p1Won ? '<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase text-lime-300"><i data-lucide="trophy" class="w-3.5 h-3.5"></i>Ganador</span>' : ''}
+                </div>
+                <div class="space-y-1.5">
+                  ${p1Players.map(renderPairPlayer).join('')}
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl border space-y-2 ${
+                p2Won
+                  ? 'bg-lime-500/10 border-lime-400/50'
+                  : 'bg-navy-900/70 border-slate-800'
+              }">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-black uppercase tracking-wider ${p2Won ? 'text-lime-300' : 'text-slate-400'}">Pareja 2</span>
+                  ${p2Won ? '<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase text-lime-300"><i data-lucide="trophy" class="w-3.5 h-3.5"></i>Ganador</span>' : ''}
+                </div>
+                <div class="space-y-1.5">
+                  ${p2Players.map(renderPairPlayer).join('')}
+                </div>
+              </div>
+            </div>
+
+            ${setsHtml}
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-edit-match]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-edit-match');
+          const found = matches.find((item) => item.id === id);
+          if (found) requireAdmin(() => openEditMatchModal(found));
+        });
+      });
+
+      listEl.querySelectorAll('[data-delete-match]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-delete-match');
+          const found = matches.find((item) => item.id === id);
+          if (!found) return;
+          requireAdmin(async () => {
+            const ok = await showConfirm(
+              `Eliminar Partido #${found.matchNumber}`,
+              '¿Seguro que deseas eliminar este partido? El ranking se recalculará automáticamente.'
+            );
+            if (ok) await removeMatch(id);
+          });
+        });
+      });
+    }
+
+    function renderAll() {
+      computeStats();
+      renderSummaryCards();
+      renderRanking();
+      renderPlayerSelector();
+      renderMatchupPreview();
+      renderHistory();
+      safeCreateIcons();
     }
 
     // --- UI EVENT LISTENERS ---
@@ -919,16 +1858,25 @@
       document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('tab-active'));
       $(`tab-${tabName}`).classList.remove('hidden');
       document.querySelector(`.nav-tab[data-tab="${tabName}"]`).classList.add('tab-active');
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     document.querySelectorAll('.nav-tab').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
-    // Copy Link Button (uses execCommand for iframe compatibility)
-    $('copy-link-btn').addEventListener('click', () => {
+    // Copy Link Button
+    $('copy-link-btn').addEventListener('click', async () => {
       const url = window.location.href;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+          showToast('¡Link copiado! Compártelo con tu grupo.');
+          return;
+        }
+      } catch {
+        // Fall through to execCommand
+      }
       const temp = document.createElement('textarea');
       temp.value = url;
       document.body.appendChild(temp);
@@ -1041,7 +1989,7 @@
 
       $('edit-match-modal').classList.remove('hidden');
       $('edit-match-modal').classList.add('flex');
-      lucide.createIcons();
+      safeCreateIcons();
     };
     const closeEditMatchModal = () => {
       matchToEdit = null;
@@ -1057,12 +2005,7 @@
       const newWinner = document.querySelector('input[name="edit-winner"]:checked')?.value || matchToEdit.winner;
       const newGolden = document.querySelector('input[name="edit-golden"]:checked')?.value || 'NINGUNO';
 
-      const p1Players = Array.isArray(matchToEdit.pair1Players) && matchToEdit.pair1Players.length === 2
-        ? matchToEdit.pair1Players
-        : [matchToEdit.q1, matchToEdit.q4];
-      const p2Players = Array.isArray(matchToEdit.pair2Players) && matchToEdit.pair2Players.length === 2
-        ? matchToEdit.pair2Players
-        : [matchToEdit.q2, matchToEdit.q3];
+      const { p1Players, p2Players } = getMatchPairs(matchToEdit);
 
       const points = matchToEdit.isFirstMatch
         ? {
@@ -1116,7 +2059,7 @@
         manualPair2 = [selectedPlayerNames[2], selectedPlayerNames[3]];
       }
       renderMatchupPreview();
-      lucide.createIcons();
+      safeCreateIcons();
     });
 
     $('clear-selection-btn').addEventListener('click', () => {
@@ -1124,21 +2067,24 @@
       manualPair1 = [];
       manualPair2 = [];
       selectedWinner = null;
-      ['s1-p1', 's1-p2', 's2-p1', 's2-p2', 's3-p1', 's3-p2'].forEach((id) => $(id).value = '');
+      const defaultGolden = document.querySelector('input[name="golden-set"][value="NINGUNO"]');
+      if (defaultGolden) defaultGolden.checked = true;
+      ['s1-p1', 's1-p2', 's2-p1', 's2-p2', 's3-p1', 's3-p2'].forEach((id) => ($(id).value = ''));
       $('stb-badge').classList.add('hidden');
       renderPlayerSelector();
       renderMatchupPreview();
+      safeCreateIcons();
     });
 
     $('btn-win-p1').addEventListener('click', () => {
       selectedWinner = 'Pareja 1';
       renderMatchupPreview();
-      lucide.createIcons();
+      safeCreateIcons();
     });
     $('btn-win-p2').addEventListener('click', () => {
       selectedWinner = 'Pareja 2';
       renderMatchupPreview();
-      lucide.createIcons();
+      safeCreateIcons();
     });
 
     // Highlight Super Tiebreak badge when Set 3 has values
@@ -1148,6 +2094,15 @@
     };
     $('s3-p1').addEventListener('input', checkSTB);
     $('s3-p2').addEventListener('input', checkSTB);
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!$('pin-modal').classList.contains('hidden')) closePinModal();
+      if (!$('add-player-modal').classList.contains('hidden')) closePlayerModal();
+      if (!$('rename-player-modal').classList.contains('hidden')) closeRenameModal();
+      if (!$('edit-match-modal').classList.contains('hidden')) closeEditMatchModal();
+    });
 
     // Submit Match
     $('submit-match-btn').addEventListener('click', () => {
@@ -1164,8 +2119,8 @@
         const [q1, q2, q3, q4] = getSortedSelectedQs();
         const isFirstMatch = $('first-match-toggle').checked;
 
-        const pair1Players = isFirstMatch ? [...manualPair1] : [q1.name, q4.name];
-        const pair2Players = isFirstMatch ? [...manualPair2] : [q2.name, q3.name];
+        const pair1Players = isFirstMatch && manualPair1.length === 2 ? [...manualPair1] : [q1.name, q4.name];
+        const pair2Players = isFirstMatch && manualPair2.length === 2 ? [...manualPair2] : [q2.name, q3.name];
 
         const points = isFirstMatch
           ? {
@@ -1205,6 +2160,7 @@
         const dateStr = now.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
         const nextMatchNumber = matches.length > 0 ? Math.max(...matches.map((m) => m.matchNumber || 0)) + 1 : 1;
 
+        const matchWinner = selectedWinner;
         await saveMatch({
           matchNumber: nextMatchNumber,
           dateStr,
@@ -1217,7 +2173,7 @@
           pair2Players,
           pair1: `${pair1Players[0]} + ${pair1Players[1]}`,
           pair2: `${pair2Players[0]} + ${pair2Players[1]}`,
-          winner: selectedWinner,
+          winner: matchWinner,
           goldenSetWinner,
           points,
           sets,
@@ -1225,7 +2181,7 @@
           hasSuperTiebreak: hasSTB
         });
 
-        // Reset form & navigate to Ranking
+        // Reset form, re-render selector/preview, & navigate to Ranking
         selectedPlayerNames = [];
         manualPair1 = [];
         manualPair2 = [];
@@ -1233,15 +2189,17 @@
         $('first-match-toggle').checked = false;
         const defaultGolden = document.querySelector('input[name="golden-set"][value="NINGUNO"]');
         if (defaultGolden) defaultGolden.checked = true;
-        ['s1-p1', 's1-p2', 's2-p1', 's2-p2', 's3-p1', 's3-p2'].forEach((id) => $(id).value = '');
+        ['s1-p1', 's1-p2', 's2-p1', 's2-p2', 's3-p1', 's3-p2'].forEach((id) => ($(id).value = ''));
         $('stb-badge').classList.add('hidden');
+        renderPlayerSelector();
+        renderMatchupPreview();
         switchTab('ranking');
       });
     });
 
     // Boot
     updateAdminUI();
-    lucide.createIcons();
+    safeCreateIcons();
     initDataLayer();
 
     // Register Service Worker (PWA)
