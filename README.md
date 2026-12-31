@@ -16,7 +16,7 @@ Aplicación web para gestionar el ranking, emparejamientos automáticos (`Q1+Q4 
 3. **Set 3 (Super Tiebreak):** Si hay 3.er set, se juega Super Tiebreak a 11 puntos.
 4. **Set de Oro:** +1 punto extra para cada jugador de la pareja ganadora del set extra, independientemente del resultado principal.
 5. **Ranking único:** Ordenado estrictamente por `AVG > PTS > Victorias (V)`.
-6. **PIN de Administrador por defecto:** `2027`.
+6. **Acceso Administrador:** Protegido con PIN validado en el servidor de Firebase Authentication (solo el administrador autenticado puede escribir en Firestore).
 
 ## Persistencia (localStorage y Firebase)
 - Sin configuración adicional, todos los jugadores y partidos se guardan automáticamente en `localStorage` del navegador.

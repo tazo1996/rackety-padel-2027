@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.460.0"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -761,7 +761,8 @@
       'CHARLY', 'TAZINHO', 'DISCOTECA', 'TIENSO',
       'GENA', 'MUÑECA', 'GUILLOTE', 'LUCA'
     ];
-    const ADMIN_PIN = '2027'; // Cambia este número por tu PIN secreto
+    const ADMIN_EMAIL = 'admin@rackety2027.app';
+    const ADMIN_PIN_PREFIX = 'RK27-';
     const PUBLIC_APP_URL = 'https://tazo1996.github.io/rackety-padel-2027/';
 
     // Pega aquí las credenciales de tu proyecto Firebase v11 para activar sincronización en la nube.
@@ -925,13 +926,11 @@
         auth = fb.getAuth(app);
         db = fb.getFirestore(app);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await fb.signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await fb.signInAnonymously(auth);
-          currentUser = cred.user;
-        }
+        fb.onAuthStateChanged(auth, (user) => {
+          currentUser = user && !user.isAnonymous ? user : null;
+          isAdmin = Boolean(currentUser);
+          updateAdminUI();
+        });
 
         usingLocalFallback = false;
         setSyncStatus('cloud', 'Sincronizado en la nube (Firebase)');
@@ -944,7 +943,9 @@
               players = snap.data().list.map((p) => String(p).trim().toUpperCase()).filter(Boolean);
             } else {
               players = [...DEFAULT_PLAYERS];
-              fb.setDoc(playersDocRef, { list: players }).catch(() => {});
+              if (isAdmin) {
+                fb.setDoc(playersDocRef, { list: players }).catch(() => {});
+              }
             }
             persistLocalData();
             renderAll();
@@ -1167,11 +1168,15 @@
       }
 
       const updatedPlayers = [...players, name];
-      if (usingLocalFallback || !db || !currentUser) {
+      if (usingLocalFallback || !db) {
         players = updatedPlayers;
         persistLocalData();
         renderAll();
         showToast(`Jugador "${name}" agregado.`);
+        return;
+      }
+      if (!currentUser || !isAdmin) {
+        showToast('Debes desbloquear el modo Administrador.', 'error');
         return;
       }
 
@@ -1252,12 +1257,16 @@
         return m;
       });
 
-      if (usingLocalFallback || !db || !currentUser) {
+      if (usingLocalFallback || !db) {
         players = updatedPlayers;
         matches = nextMatches;
         persistLocalData();
         renderAll();
         showToast(`"${oldName}" ahora se llama "${newName}".`);
+        return;
+      }
+      if (!currentUser || !isAdmin) {
+        showToast('Debes desbloquear el modo Administrador.', 'error');
         return;
       }
 
@@ -1285,11 +1294,15 @@
         selectedWinner = null;
       }
 
-      if (usingLocalFallback || !db || !currentUser) {
+      if (usingLocalFallback || !db) {
         players = updatedPlayers;
         persistLocalData();
         renderAll();
         showToast(`Jugador "${name}" eliminado.`, 'info');
+        return;
+      }
+      if (!currentUser || !isAdmin) {
+        showToast('Debes desbloquear el modo Administrador.', 'error');
         return;
       }
 
@@ -1305,11 +1318,15 @@
 
     // --- MATCH CRUD OPERATIONS ---
     async function removeMatch(id) {
-      if (usingLocalFallback || !db || !currentUser) {
+      if (usingLocalFallback || !db) {
         matches = matches.filter((m) => m.id !== id);
         persistLocalData();
         renderAll();
         showToast('Partido eliminado. Ranking recalculado.', 'info');
+        return;
+      }
+      if (!currentUser || !isAdmin) {
+        showToast('Debes desbloquear el modo Administrador.', 'error');
         return;
       }
       try {
@@ -1322,11 +1339,15 @@
     }
 
     async function saveMatch(matchData) {
-      if (usingLocalFallback || !db || !currentUser) {
+      if (usingLocalFallback || !db) {
         matches.push({ id: `m-${Date.now()}`, ...matchData });
         persistLocalData();
         renderAll();
         showToast(`Partido #${matchData.matchNumber} registrado.`);
+        return;
+      }
+      if (!currentUser || !isAdmin) {
+        showToast('Debes desbloquear el modo Administrador.', 'error');
         return;
       }
       try {
@@ -1340,11 +1361,15 @@
     }
 
     async function updateMatch(id, updatedData) {
-      if (usingLocalFallback || !db || !currentUser) {
+      if (usingLocalFallback || !db) {
         matches = matches.map((m) => (m.id === id ? { ...m, ...updatedData } : m));
         persistLocalData();
         renderAll();
         showToast('Partido actualizado. Ranking recalculado.');
+        return;
+      }
+      if (!currentUser || !isAdmin) {
+        showToast('Debes desbloquear el modo Administrador.', 'error');
         return;
       }
       try {
@@ -1889,8 +1914,16 @@
     });
 
     // Admin Lock Button & PIN Modal Events
-    $('admin-lock-btn').addEventListener('click', () => {
+    $('admin-lock-btn').addEventListener('click', async () => {
       if (isAdmin) {
+        if (!usingLocalFallback && auth && fb?.signOut) {
+          try {
+            await fb.signOut(auth);
+          } catch (err) {
+            console.error(err);
+          }
+        }
+        currentUser = null;
         isAdmin = false;
         updateAdminUI();
         showToast('Modo solo lectura activado.', 'info');
@@ -1900,20 +1933,38 @@
     });
     $('close-pin-modal').addEventListener('click', closePinModal);
     $('cancel-pin-modal').addEventListener('click', closePinModal);
-    $('pin-form').addEventListener('submit', (e) => {
+    $('pin-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const entered = $('pin-input').value.trim();
-      if (entered === ADMIN_PIN) {
+      if (!entered) return;
+
+      if (usingLocalFallback || !auth || !fb?.signInWithEmailAndPassword) {
+        showToast('Sin conexión con Firebase. Conéctate a internet para editar.', 'error');
+        return;
+      }
+
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const cred = await fb.signInWithEmailAndPassword(auth, ADMIN_EMAIL, `${ADMIN_PIN_PREFIX}${entered}`);
+        currentUser = cred.user;
         isAdmin = true;
         updateAdminUI();
         const action = pendingAdminAction;
         closePinModal();
         showToast('Acceso Administrador desbloqueado.');
         if (typeof action === 'function') action();
-      } else {
-        showToast('PIN incorrecto.', 'error');
+      } catch (err) {
+        const code = err?.code || '';
+        if (code === 'auth/too-many-requests') {
+          showToast('Demasiados intentos. Espera unos minutos.', 'error');
+        } else {
+          showToast('PIN incorrecto.', 'error');
+        }
         $('pin-input').value = '';
         $('pin-input').focus();
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
 
